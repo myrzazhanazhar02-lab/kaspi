@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaspi таза пайда калькуляторы</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kaspi пайда">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#121110);--panel:light-dark(#fffdf8,#1c1a17);--ink:light-dark(#1a1712,#f1ead9);--mute:light-dark(#6b6253,#a89f8c);--gold:light-dark(#9a7420,#d4ad5a);--line:light-dark(#e3d9c4,#34302a);--good:light-dark(#2f7a3d,#7fcf8a);--bad:light-dark(#b3261e,#ff8a80);--hero:#121110;--heroInk:#f1ead9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:10px;cursor:pointer;padding:0 16px;font-weight:700}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--hero);color:var(--heroInk);padding:22px 0 18px;padding-top:max(22px,env(safe-area-inset-top));border-bottom:2px solid #d4ad5a}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:grid;line-height:.95;font-family:"Cormorant Garamond",serif;color:#d4ad5a}
+.logo b{font-size:28px}.logo span{font-size:13px;letter-spacing:.3em}
+header h1{font-size:clamp(26px,4.5vw,42px)}
+header p{margin:4px 0 0;color:#a89f8c;font-size:15px}
+
+.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;padding:24px 0}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h2{font-size:28px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:5px;font-size:14px;font-weight:600}
+label small{font-weight:400;color:var(--mute);font-size:13px}
+.in{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.in input{flex:1;border:0;background:none;color:var(--ink);padding:10px 12px;min-height:44px;width:100%}
+.in input:focus{outline:none}.in:focus-within{border-color:var(--gold)}
+.in i{font-style:normal;color:var(--mute);padding-right:12px}
+.full{grid-column:1/-1}
+.sec{grid-column:1/-1;font-size:13px;color:var(--gold);font-weight:700;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.pri{background:var(--gold);color:#121110;border:0}
+.sec2{background:none;color:var(--ink);border:1px solid var(--line)}
+.big{font-family:"Cormorant Garamond",serif;font-size:clamp(44px,8vw,64px);font-weight:700;line-height:1}
+.sub{color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.kpis div{border:1px solid var(--line);border-radius:12px;padding:10px}
+.kpis b{display:block;font-size:20px}.kpis span{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px}
+.bar .t{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--c,var(--gold));transition:width .3s}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+
+.mon{padding-bottom:22px}
+.mtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;align-items:start}
+@media(max-width:820px){.mtop{grid-template-columns:minmax(0,1fr)}}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.log{padding-bottom:max(40px,env(safe-area-inset-bottom))}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:600px){.tot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tot div{background:var(--bg);border-radius:12px;padding:12px}
+.tot b{display:block;font-size:22px}.tot span{font-size:13px;color:var(--mute)}
+.msg{margin-bottom:12px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+th{color:var(--mute);font-weight:600}
+td button{min-height:36px;padding:0 10px;background:none;border:1px solid var(--line);color:var(--mute)}
+.empty{color:var(--mute);padding:16px 0}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="logo"><b>Kali</b><span>GROUP</span></div>
+  <div style="flex:1 1 300px"><h1>Kaspi сатылымынан таза пайда</h1><p>Бағаны, шығындарды енгізіңіз — пайда бірден есептеледі</p></div>
+</div></header>
+
+<div class="wrap main">
+  <form class="card" id="f">
+    <h2>Сатылым</h2>
+    <div class="grid">
+      <label class="full">Тауар / модель<div class="in"><input id="name" placeholder="мысалы, Бренди орех"></div></label>
+      <label class="full">Сатылған күні<div class="in"><input id="date" type="date"></div></label>
+      <label>Сату бағасы (1 дана)<div class="in"><input id="price" class="num" inputmode="decimal" placeholder="0" autocomplete="off"><i>₸</i></div></label>
+      <label>Саны<div class="in"><input id="qty" class="num" inputmode="numeric" placeholder="1" autocomplete="off"><i>дана</i></div></label>
+      <div class="sec">Шығындар</div>
+      <label>Өзіндік құны (1 дана)<small>сатып алу / закуп бағасы</small><div class="in"><input id="cost" class="num" inputmode="decimal" placeholder="0" autocomplete="off"><i>₸</i></div></label>
+      <label>Kaspi комиссиясы<small>санатқа байланысты, кабинеттен тексеріңіз</small><div class="in"><input id="comm" class="num" inputmode="decimal" placeholder="мыс. 12,5" autocomplete="off"><i>%</i></div></label>
+      <label>Салық<small>өз салық режиміңізге қарай</small><div class="in"><input id="tax" class="num" inputmode="decimal" placeholder="мыс. 4" autocomplete="off"><i>%</i></div></label>
+      <label>Жеткізу (Kaspi Доставка т.б.)<small>барлық тапсырысқа</small><div class="in"><input id="deliv" class="num" inputmode="decimal" placeholder="0" autocomplete="off"><i>₸</i></div></label>
+      <label class="full">Басқа шығындар<small>орнату, фурнитура, қаптама, такси…</small><div class="in"><input id="other" class="num" inputmode="decimal" placeholder="0" autocomplete="off"><i>₸</i></div></label>
+    </div>
+    <div class="acts">
+      <button class="pri" type="submit">Журналға сақтау</button>
+      <button class="sec2" type="button" id="reset">Тазалау</button>
+    </div>
+  </form>
+
+  <section class="card" aria-live="polite">
+    <h2>Нәтиже</h2>
+    <div class="sub">Таза пайда</div>
+    <div class="big" id="profit">—</div>
+    <div class="kpis">
+      <div><b id="rev">—</b><span>Түсім</span></div>
+      <div><b id="margin">—</b><span>Маржа</span></div>
+      <div><b id="per">—</b><span>1 данадан пайда</span></div>
+    </div>
+    <div class="bars" id="bars"></div>
+    <div class="kpis" style="grid-template-columns:minmax(0,1fr)">
+      <div><b id="minp">—</b><span>Шығынсыз сатудың ең төменгі бағасы (1 дана)</span></div>
+    </div>
+    <p class="note">Барлық санды өзіңіз жазасыз. Комиссия мен салық пайызы есте сақталады. Kaspi комиссиясы 2026 жылдан ҚҚС-сыз көрсетіліп, ҚҚС бөлек қосылады — сондықтан мұнда ҚҚС-пен бірге жалпы пайызды жазыңыз.</p>
+  </section>
+</div>
+
+<div class="wrap mon"><section class="card">
+  <h2>Ай сайынғы қорытынды</h2>
+  <div class="mtop">
+    <div><div class="sub">Осы ай · <span id="mNow"></span> · таза пайда</div><div class="big" id="mProfit">0 ₸</div><div class="sub" id="mSub"></div><div class="sub" id="mCmp" style="margin-top:6px"></div></div>
+    <div class="bars" id="mBars"></div>
+  </div>
+  <div class="empty" id="mEmpty">Сатылымдарды журналға сақтағанда, мұнда әр айдың пайдасы шығады.</div>
+  <table class="stack" style="margin-top:16px"><thead><tr><th>Ай</th><th>Сатылым</th><th>Түсім</th><th>Шығын</th><th>Таза пайда</th><th>Маржа</th></tr></thead><tbody id="mRows"></tbody></table>
+</section></div>
+
+<div class="wrap log">
+  <section class="card">
+    <div class="head"><h2 style="margin:0">Сатылым журналы</h2>
+      <div class="acts" style="margin:0"><select id="mf" aria-label="Ай бойынша сүзу"></select><button class="pri" type="button" id="xlsx">Excel жүктеу</button><button class="sec2" type="button" id="clear">Барлығын өшіру</button></div></div>
+    <div class="tot">
+      <div><b id="tCount">0</b><span>Сатылым</span></div>
+      <div><b id="tRev">0 ₸</b><span>Жалпы түсім</span></div>
+      <div><b id="tCost">0 ₸</b><span>Жалпы шығын</span></div>
+      <div><b id="tProfit">0 ₸</b><span>Жалпы таза пайда</span></div>
+    </div>
+    <div class="msg" id="xmsg" hidden></div>
+    <div class="msg" id="confirm" hidden>Журнал толық өшеді. Сенімдісіз бе? <button class="pri" type="button" id="yes">Иә, өшіру</button> <button class="sec2" type="button" id="no">Жоқ</button></div>
+    <table class="stack"><thead><tr><th>Күні</th><th>Тауар</th><th>Саны</th><th>Түсім</th><th>Шығын</th><th>Пайда</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="empty" id="empty">Әзірге сатылым жоқ. Жоғарыда «Журналға сақтау» батырмасын басыңыз.</div>
+  </section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const F=['name','price','qty','cost','comm','tax','deliv','other'];
+const KS='kali-kaspi-settings-v2',KL='kali-kaspi-log';
+const num=s=>{const x=parseFloat(String(s).replace(/\s/g,'').replace(',','.'));return isFinite(x)&&x>0?x:0};
+const nice=s=>{const x=num(s);return x?x.toLocaleString('ru-RU',{maximumFractionDigits:2}).replace(/\s/g,' '):''};
+const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/\s/g,' ')+' ₸';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let log=load(KL,[]);
+const st=load(KS,null);
+if(st)['comm','tax'].forEach(k=>{if(st[k]!=null)$(k).value=st[k]});
+
+function calc(){
+  const v={};F.forEach(k=>v[k]=k==='name'?$(k).value.trim():num($(k).value));
+  const q=v.qty||1, rev=v.price*q, comm=rev*v.comm/100, tax=rev*v.tax/100, cost=v.cost*q;
+  const exp=comm+tax+cost+v.deliv+v.other, profit=rev-exp;
+  const rate=1-(v.comm+v.tax)/100;
+  const minp=rate>0?(v.cost*q+v.deliv+v.other)/rate/q:0;
+  return {v,q,rev,comm,tax,cost,exp,profit,minp};
+}
+function saveS(){save(KS,{comm:$('comm').value,tax:$('tax').value})}
+function render(){
+  const r=calc();
+  if(!r.rev){['profit','rev','margin','per','minp'].forEach(k=>$(k).textContent='—');$('profit').className='big';$('bars').innerHTML='<div class="sub">Сату бағасын жазыңыз</div>';saveS();return}
+  $('profit').textContent=fmt(r.profit);
+  $('profit').className='big '+(r.profit<0?'neg':'');
+  $('rev').textContent=fmt(r.rev);
+  $('margin').textContent=(r.profit/r.rev*100).toFixed(1)+'%';
+  $('per').textContent=fmt(r.profit/r.q);
+  $('minp').textContent=r.minp?fmt(r.minp):'—';
+  const parts=[['Өзіндік құны',r.cost,'#8c7a5b'],['Kaspi комиссиясы',r.comm,'#c0504d'],['Салық',r.tax,'#7a6fa8'],['Жеткізу',r.v.deliv,'#4f86a8'],['Басқа',r.v.other,'#8a8a8a'],['Таза пайда',Math.max(0,r.profit),'var(--good)']];
+  $('bars').innerHTML=parts.map(([n,x,c])=>`<div class="bar"><span>${n}</span><div class="t"><i style="width:${Math.min(100,x/r.rev*100)}%;--c:${c}"></i></div><b>${fmt(x)}</b></div>`).join('');
+  saveS();
+}
+document.querySelectorAll('.num').forEach(el=>{
+  el.addEventListener('focus',()=>{el.value=el.value.replace(/\s/g,'');setTimeout(()=>el.select(),0)});
+  el.addEventListener('blur',()=>{el.value=nice(el.value)});
+});
+
+const MN=['Қаңтар','Ақпан','Наурыз','Сәуір','Мамыр','Маусым','Шілде','Тамыз','Қыркүйек','Қазан','Қараша','Желтоқсан'];
+const pad=n=>String(n).padStart(2,'0');
+const todayIso=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const dmy=s=>s.split('-').reverse().join('.');
+const isoOf=e=>e.iso||String(e.d).split('.').reverse().join('-');
+const mName=k=>MN[+k.slice(5,7)-1]+' '+k.slice(0,4);
+let filt='all';
+function months(){
+  const m={};
+  log.forEach(e=>{const k=isoOf(e).slice(0,7);const x=m[k]||(m[k]={n:0,r:0,c:0,p:0});x.n++;x.r+=e.rev;x.c+=e.exp;x.p+=e.p});
+  return m;
+}
+function renderLog(){
+  log.forEach(e=>{if(!e.iso)e.iso=isoOf(e)});
+  const M=months(),keys=Object.keys(M).sort().reverse();
+  if(filt!=='all'&&!M[filt])filt='all';
+  $('mf').innerHTML='<option value="all">Барлық айлар</option>'+keys.map(k=>`<option value="${k}"${k===filt?' selected':''}>${mName(k)}</option>`).join('');
+  const cur=todayIso().slice(0,7),cm=M[cur]||{n:0,r:0,c:0,p:0};
+  $('mNow').textContent=mName(cur);
+  $('mProfit').textContent=fmt(cm.p);$('mProfit').className='big '+(cm.p<0?'neg':'');
+  $('mSub').textContent=cm.n?`${cm.n} сатылым · түсім ${fmt(cm.r)} · маржа ${(cm.r?cm.p/cm.r*100:0).toFixed(1)}%`:'Бұл айда әзірге сатылым жоқ';
+  const pd=new Date();pd.setDate(1);pd.setMonth(pd.getMonth()-1);
+  const pk=pd.getFullYear()+'-'+pad(pd.getMonth()+1),pm=M[pk];
+  if(pm){const df=cm.p-pm.p;$('mCmp').textContent=`Өткен айда (${mName(pk)}): ${fmt(pm.p)} · айырмашылық ${df>=0?'+':'−'}${fmt(Math.abs(df))}`}else $('mCmp').textContent='';
+  const maxP=Math.max(1,...keys.map(k=>Math.abs(M[k].p)));
+  $('mBars').innerHTML=keys.slice(0,12).reverse().map(k=>{const p=M[k].p;return `<div class="bar"><span>${mName(k)}</span><div class="t"><i style="width:${Math.abs(p)/maxP*100}%;--c:${p<0?'var(--bad)':'var(--gold)'}"></i></div><b>${fmt(p)}</b></div>`}).join('');
+  $('mRows').innerHTML=keys.map(k=>{const m=M[k];return `<tr><td>${mName(k)}</td><td>${m.n}</td><td>${fmt(m.r)}</td><td>${fmt(m.c)}</td><td class="${m.p<0?'neg':'pos'}">${fmt(m.p)}</td><td>${m.r?(m.p/m.r*100).toFixed(1)+'%':'—'}</td></tr>`}).join('');
+  $('mEmpty').hidden=keys.length>0;
+  const list=log.map((e,i)=>[e,i]).filter(([e])=>filt==='all'||e.iso.startsWith(filt));
+  $('empty').hidden=list.length>0;
+  $('rows').innerHTML=list.map(([e,i])=>`<tr><td>${esc(e.d)}</td><td>${esc(e.n||'—')}</td><td>${e.q}</td><td>${fmt(e.rev)}</td><td>${fmt(e.exp)}</td><td class="${e.p<0?'neg':'pos'}">${fmt(e.p)}</td><td><button type="button" data-i="${i}" aria-label="Өшіру">✕</button></td></tr>`).join('');
+  const t=list.reduce((a,[e])=>(a.r+=e.rev,a.c+=e.exp,a.p+=e.p,a),{r:0,c:0,p:0});
+  $('tCount').textContent=list.length;$('tRev').textContent=fmt(t.r);$('tCost').textContent=fmt(t.c);$('tProfit').textContent=fmt(t.p);
+  $('tProfit').className=t.p<0?'neg':'';
+}
+
+// Excel файлын жүктеу (2 парақ: Журнал және Ай сайын)
+function loadXLSX(){
+  return new Promise((ok,no)=>{
+    if(window.XLSX)return ok();
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.onload=ok;s.onerror=no;document.head.appendChild(s);
+  });
+}
+function showMsg(t){$('xmsg').textContent=t;$('xmsg').hidden=false;setTimeout(()=>$('xmsg').hidden=true,8000)}
+$('xlsx').addEventListener('click',async()=>{
+  if(!log.length){showMsg('Журнал бос — алдымен сатылым сақтаңыз.');return}
+  const list=log.filter(e=>filt==='all'||isoOf(e).startsWith(filt));
+  const j=[['Күні','Тауар','Саны','Түсім, ₸','Шығын, ₸','Таза пайда, ₸'],...list.map(e=>[e.d,e.n||'',e.q,Math.round(e.rev),Math.round(e.exp),Math.round(e.p)])];
+  const M=months(),keys=Object.keys(M).sort();
+  const m=[['Ай','Сатылым','Түсім, ₸','Шығын, ₸','Таза пайда, ₸','Маржа, %'],...keys.map(k=>[mName(k),M[k].n,Math.round(M[k].r),Math.round(M[k].c),Math.round(M[k].p),M[k].r?+(M[k].p/M[k].r*100).toFixed(1):0])];
+  const fname='Kaspi-paida-'+(filt==='all'?todayIso():filt);
+  try{
+    await loadXLSX();
+    const wb=XLSX.utils.book_new();
+    const s1=XLSX.utils.aoa_to_sheet(j);s1['!cols']=[{wch:12},{wch:24},{wch:7},{wch:13},{wch:13},{wch:15}];
+    const s2=XLSX.utils.aoa_to_sheet(m);s2['!cols']=[{wch:16},{wch:10},{wch:13},{wch:13},{wch:15},{wch:10}];
+    XLSX.utils.book_append_sheet(wb,s1,'Журнал');XLSX.utils.book_append_sheet(wb,s2,'Ай сайын');
+    XLSX.writeFile(wb,fname+'.xlsx');
+    showMsg('Excel файлы жүктелді ✓ Телефонда «Загрузки / Файлы» папкасынан табасыз.');
+  }catch(err){
+    // Интернет жоқ болса — CSV (Excel бәрібір ашады)
+    const csv='﻿'+j.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=fname+'.csv';a.click();
+    showMsg('Интернет жоқ болғандықтан CSV файлы жүктелді — оны да Excel ашады.');
+  }
+});
+
+$('f').addEventListener('input',render);
+$('f').addEventListener('submit',e=>{e.preventDefault();const r=calc();if(!r.rev){$('price').focus();return}
+  const iso=$('date').value||todayIso();
+  log.unshift({d:dmy(iso),iso,n:r.v.name,q:r.q,rev:r.rev,exp:r.exp,p:r.profit});
+  log.sort((a,b)=>isoOf(b).localeCompare(isoOf(a)));save(KL,log);renderLog();
+  $('name').value='';$('name').focus();});
+$('reset').addEventListener('click',()=>{['name','price','qty','cost','deliv','other'].forEach(k=>$(k).value='');render();$('name').focus()});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;log.splice(+b.dataset.i,1);save(KL,log);renderLog()});
+$('clear').addEventListener('click',()=>{if(log.length)$('confirm').hidden=false});
+$('no').addEventListener('click',()=>$('confirm').hidden=true);
+$('yes').addEventListener('click',()=>{log=[];save(KL,log);renderLog();$('confirm').hidden=true});
+$('mf').addEventListener('change',e=>{filt=e.target.value;renderLog()});
+$('date').value=todayIso();
+render();renderLog();
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
